@@ -1,0 +1,393 @@
+------------------------------------------------------------
+-- 🔹 PROGRAM 1: Create Student Data Table and Insert Record
+-- Description: Student information store karva mate table create kari ane data insert karvama aavyo.
+------------------------------------------------------------
+CREATE TABLE student_data (
+    s_id NUMBER(10) PRIMARY KEY,
+    s_nm VARCHAR2(50),
+    per NUMBER(5,2),
+    class VARCHAR2(10),
+    dob DATE,
+    city VARCHAR2(50)
+);
+
+INSERT INTO student_data (s_id, s_nm, per, class, dob, city) VALUES
+(5, 'Bob White', 91.10, '12th', TO_DATE('2004-07-18', 'YYYY-MM-DD'), 'Phoenix');
+
+SELECT * FROM student_data;
+
+
+------------------------------------------------------------
+-- 🔹 PROGRAM 2: String Functions in SQL
+-- Description: String-related Oracle functions demonstration (LOWER, UPPER, SUBSTR, etc.)
+------------------------------------------------------------
+SELECT * FROM dual;
+SELECT LOWER('bhavin') FROM dual;
+SELECT UPPER('bhavin') FROM dual;
+SELECT SUBSTR('bhavin',2,5) FROM dual;
+SELECT INITCAP('bhavin') FROM dual;
+SELECT LPAD('abc', 10, '*') FROM dual;
+SELECT RPAD('abc', 10, '*') FROM dual;
+SELECT LENGTH('abc') FROM dual;
+SELECT INSTR('abc','a') FROM dual;
+SELECT ASCII('k') FROM dual;
+
+
+------------------------------------------------------------
+-- 🔹 PROGRAM 3: Mathematical Functions in SQL
+-- Description: Number-related Oracle functions (ABS, ROUND, SQRT, etc.)
+------------------------------------------------------------
+SELECT ABS(-543.64) FROM dual;
+SELECT ROUND(54.64) FROM dual;
+SELECT SQRT(225) FROM dual;
+SELECT MOD(15,7) FROM dual;
+SELECT FLOOR(35.564) FROM dual;
+SELECT CEIL(35.564) FROM dual;
+SELECT EXP(35.564) FROM dual;
+SELECT GREATEST(3,5,6,3,64,23) FROM dual;
+SELECT LEAST(0,23,3,4,5643) FROM dual;
+
+
+------------------------------------------------------------
+-- 🔹 PROGRAM 4: Aggregate Functions in SQL
+-- Description: Aggregate operations (SUM, MIN, MAX, COUNT)
+------------------------------------------------------------
+SELECT SUM(s_id) FROM student_data;
+SELECT MIN(s_id) FROM student_data;
+SELECT MAX(s_id) FROM student_data;
+SELECT COUNT(*) FROM student_data;
+SELECT * FROM student_data;
+
+
+------------------------------------------------------------
+-- 🔹 PROGRAM 5: Date Functions in SQL
+-- Description: Date handling and calculations in Oracle.
+------------------------------------------------------------
+SELECT TO_DATE(SYSDATE,'dd-mm-yy') FROM dual;
+SELECT ADD_MONTHS(SYSDATE,1) FROM dual;
+SELECT LAST_DAY(SYSDATE) FROM dual;
+SELECT MONTHS_BETWEEN('31-dec-2015','31-dec-2025') FROM dual;
+SELECT NEXT_DAY(SYSDATE,'sunday') FROM dual;
+SELECT EXTRACT(YEAR FROM SYSDATE) FROM dual;
+SELECT EXTRACT(MONTH FROM SYSDATE) FROM dual;
+SELECT SYSTIMESTAMP FROM dual;
+
+
+------------------------------------------------------------
+-- 🔹 PROGRAM 6: CLIENT_MASTER_23 Table
+-- Description: Client information store karva mate.
+------------------------------------------------------------
+CREATE TABLE client_master_23 (
+    clientno VARCHAR(6) PRIMARY KEY,
+    name VARCHAR(15) NOT NULL,
+    address1 VARCHAR(5),
+    address2 VARCHAR(5),
+    city VARCHAR(15),
+    pincode NUMBER(6),
+    state VARCHAR(15),
+    baldue NUMBER(10,2),
+    CONSTRAINT chk_client CHECK (clientno LIKE 'C%')
+);
+
+INSERT INTO client_master_23 VALUES ('C00001', 'Rakesh Joshi', '', '', 'Mumbai', 400054, 'Maharashtra', 15000);
+INSERT INTO client_master_23 VALUES ('C00002', 'Mayur Patel', '', '', 'Madras', 780001, 'Tamilnadu', 0);
+INSERT INTO client_master_23 VALUES ('C00003', 'Ishita Mehata', '', '', 'Mumbai', 400057, 'Maharashtra', 5000);
+INSERT INTO client_master_23 VALUES ('C00004', 'Amit Solanki', '', '', 'Bangalore', 560001, 'Karnataka', 0);
+INSERT INTO client_master_23 VALUES ('C00005', 'Hiren Pandya', '', '', 'Mumbai', 400060, 'Maharashtra', 2000);
+INSERT INTO client_master_23 VALUES ('C00006', 'Dipak Sharma', '', '', 'Bangalore', 560001, 'Karnataka', 0);
+
+
+------------------------------------------------------------
+-- 🔹 PROGRAM 7: PRODUCT_MASTER_23 Table
+-- Description: Product details maintain karva mate.
+------------------------------------------------------------
+CREATE TABLE product_master_23 (
+    productno VARCHAR(6) PRIMARY KEY,
+    description VARCHAR(15) NOT NULL,
+    profitpercent NUMBER(4,2) NOT NULL,
+    unitmaster VARCHAR(7) NOT NULL,
+    qtyonhand NUMBER(4) NOT NULL,
+    reorderlvl NUMBER(3) NOT NULL,
+    sellprice NUMBER(5,2) NOT NULL,
+    costprice NUMBER(5,2) NOT NULL,
+    CONSTRAINT chk_productno CHECK (productno LIKE 'P%'),
+    CONSTRAINT chk_sellprice CHECK (sellprice != 0),
+    CONSTRAINT chk_costprice CHECK (costprice != 0)
+);
+
+INSERT INTO product_master_23 VALUES ('P00001', 'T-Shirt', 5, 'piece', 200, 50, 350, 250);
+INSERT INTO product_master_23 VALUES ('P0345', 'Shirt', 5, 'piece', 150, 50, 500, 350);
+INSERT INTO product_master_23 VALUES ('P06734', 'Cotton Jeans', 5, 'piece', 100, 20, 600, 450);
+INSERT INTO product_master_23 VALUES ('P07865', 'Jeans', 5, 'piece', 200, 60, 750, 550);
+INSERT INTO product_master_23 VALUES ('P07868', 'Trouser', 2, 'piece', 150, 50, 850, 550);
+INSERT INTO product_master_23 VALUES ('P07885', 'Pull Over', 2.5, 'piece', 80, 30, 700, 450);
+INSERT INTO product_master_23 VALUES ('P07965', 'Denim Shirt', 4, 'piece', 100, 40, 350, 250);
+INSERT INTO product_master_23 VALUES ('P07975', 'Lycra Tops', 7, 'piece', 70, 30, 300, 175);
+INSERT INTO product_master_23 VALUES ('P08865', 'Skirts', 5, 'piece', 75, 30, 450, 300);
+
+SELECT * FROM product_master_23;
+
+
+------------------------------------------------------------
+-- 🔹 PROGRAM 8: SALESMAN_MASTER_23 Table
+-- Description: Salesman data store karva mate.
+------------------------------------------------------------
+CREATE TABLE salesman_master_23 (
+    salesmanno VARCHAR(6) PRIMARY KEY,
+    salesmanname VARCHAR(15) NOT NULL,
+    address1 VARCHAR(10) NOT NULL,
+    address2 VARCHAR(10),
+    city VARCHAR(10),
+    pincode NUMBER(6),
+    state VARCHAR(12),
+    salamt NUMBER(8,2) NOT NULL,
+    tgttoget NUMBER(6,2) NOT NULL,
+    ytdsales NUMBER(6,2) NOT NULL,
+    remarks VARCHAR(10),
+    CONSTRAINT chk_salesmanno CHECK (salesmanno LIKE 'S%'),
+    CONSTRAINT chk_salamt CHECK (salamt != 0),
+    CONSTRAINT chk_tgttoget CHECK (tgttoget != 0),
+    CONSTRAINT chk_ytdsales CHECK (ytdsales != 0)
+);
+
+INSERT INTO salesman_master_23 VALUES ('S00001', 'Anan', 'A/14', 'Worli', 'Mumbai', 400002, 'Maharashtra', 3000, 100, 50, 'Good');
+INSERT INTO salesman_master_23 VALUES ('S00002', 'Onkar', '65', 'Nariman', 'Mumbai', 400001, 'Maharashtra', 3000, 200, 100, 'Good');
+INSERT INTO salesman_master_23 VALUES ('S00003', 'Raj', 'P-7', 'Bandra', 'Mumbai', 400032, 'Maharashtra', 3000, 200, 100, 'Good');
+INSERT INTO salesman_master_23 VALUES ('S00004', 'Ashish', 'A/5', 'Juhu', 'Mumbai', 400044, 'Maharashtra', 3000, 200, 100, 'Good');
+
+SELECT * FROM salesman_master_23;
+
+
+------------------------------------------------------------
+------------------------------------------------------------
+-- 🔹 PROGRAM 9: SALES_ORDER_23 Table
+-- Description: Sales order record maintain karva mate.
+------------------------------------------------------------
+CREATE TABLE sales_order_23 (
+    orderno VARCHAR(6) PRIMARY KEY,
+    clientno VARCHAR(6) REFERENCES client_master_23,
+    orderdate DATE NOT NULL,
+    delyaddr VARCHAR(20),
+    salesmanno VARCHAR(6) REFERENCES salesman_master_23,
+    delytype CHAR(1),
+    billyn CHAR(1),
+    delydate DATE,
+    orderstatus VARCHAR(10),
+    CONSTRAINT chk_orderno CHECK (orderno LIKE 'O%'),
+    CONSTRAINT chk_delytype CHECK (delytype IN ('p','f')),
+    CONSTRAINT chk_delydate CHECK (delydate > orderdate),
+    CONSTRAINT chk_orderstatus CHECK (orderstatus IN ('in process','fulfilled','backorder','cancelled'))
+);
+
+SELECT * FROM sales_order_23;
+
+------------------------------------------------------------
+-- 🔹 PROGRAM 10: SALES_ORDER_DETAILS_23 Table
+-- Description: Order ma product details (qty, rate, etc.) store karva mate.
+------------------------------------------------------------
+CREATE TABLE sales_order_details_23 (
+    orderno VARCHAR(6) REFERENCES sales_order_23,
+    productno VARCHAR(6) REFERENCES product_master_23,
+    qtyordered NUMBER(8),
+    qtydisp NUMBER(8),
+    productrate NUMBER(10,2)
+);
+
+SELECT * FROM sales_order_details_23;
+
+
+------------------------------------------------------------
+-- 🔹 PROGRAM 11: DCL (Data Control Language)
+-- Description: User creation, privileges grant & revoke examples.
+------------------------------------------------------------
+CREATE USER temp_user IDENTIFIED BY temp123;
+GRANT CREATE SESSION TO temp_user;
+GRANT CREATE TABLE TO temp_user;
+REVOKE CREATE TABLE FROM temp_user;
+
+
+------------------------------------------------------------
+-- 🔹 PROGRAM 12: TCL (Transaction Control Language)
+-- Description: Transaction control operations (COMMIT, ROLLBACK, SAVEPOINT)
+------------------------------------------------------------
+CREATE TABLE test_tcl (
+    id NUMBER,
+    name VARCHAR2(50)
+);
+
+INSERT INTO test_tcl VALUES (1, 'Dishant');
+SAVEPOINT a;
+INSERT INTO test_tcl VALUES (2, 'Kanak');
+SAVEPOINT b;
+ROLLBACK TO a;
+COMMIT;
+
+SELECT * FROM test_tcl;
+
+
+------------------------------------------------------------
+-- 🔹 PROGRAM 13: DQL (Data Query Language)
+-- Description: Data fetch and filtering with WHERE, BETWEEN, IN, LIKE.
+------------------------------------------------------------
+SELECT * FROM product_master_23;
+SELECT * FROM product_master_23 WHERE costprice > 300;
+SELECT * FROM product_master_23 WHERE sellprice BETWEEN 400 AND 700;
+SELECT * FROM product_master_23 WHERE productno IN ('P07865','P07975');
+SELECT * FROM client_master_23 WHERE city LIKE 'M%';
+
+
+------------------------------------------------------------
+-- 🔹 PROGRAM 14: View Creation
+-- Description: Client and Product data na useful view banavi.
+------------------------------------------------------------
+CREATE VIEW mumbai_clients AS
+SELECT clientno, name, city FROM client_master_23 WHERE city = 'Mumbai';
+
+CREATE VIEW high_value_products AS
+SELECT productno, description, sellprice FROM product_master_23 WHERE sellprice > 500;
+
+SELECT * FROM mumbai_clients;
+SELECT * FROM high_value_products;
+
+
+------------------------------------------------------------
+-- 🔹 PROGRAM 15: Index Creation
+-- Description: Searching performance improve karva index use karyu.
+------------------------------------------------------------
+CREATE INDEX idx_client_city ON client_master_23(city);
+CREATE INDEX idx_product_price ON product_master_23(sellprice);
+
+
+------------------------------------------------------------
+-- 🔹 PROGRAM 16: PL/SQL - Simple Output Program
+-- Description: Hello message print karva mate PL/SQL block.
+------------------------------------------------------------
+BEGIN
+  DBMS_OUTPUT.PUT_LINE('Hello Dishant! SQL & PL/SQL ma welcome!');
+END;
+/
+
+
+------------------------------------------------------------
+-- 🔹 PROGRAM 17: PL/SQL - IF ELSE Example
+-- Description: Percentage par condition check kari grade print kare che.
+------------------------------------------------------------
+DECLARE
+  per NUMBER := 85;
+BEGIN
+  IF per >= 75 THEN
+    DBMS_OUTPUT.PUT_LINE('Grade: Distinction');
+  ELSIF per >= 60 THEN
+    DBMS_OUTPUT.PUT_LINE('Grade: First Class');
+  ELSIF per >= 50 THEN
+    DBMS_OUTPUT.PUT_LINE('Grade: Second Class');
+  ELSE
+    DBMS_OUTPUT.PUT_LINE('Fail');
+  END IF;
+END;
+/
+
+
+------------------------------------------------------------
+-- 🔹 PROGRAM 18: PL/SQL - LOOP Example
+-- Description: 1 thi 10 sudhi number print karva mate simple loop.
+------------------------------------------------------------
+DECLARE
+  i NUMBER := 1;
+BEGIN
+  LOOP
+    EXIT WHEN i > 10;
+    DBMS_OUTPUT.PUT_LINE('Number: ' || i);
+    i := i + 1;
+  END LOOP;
+END;
+/
+
+
+------------------------------------------------------------
+-- 🔹 PROGRAM 19: PL/SQL - CURSOR Example
+-- Description: Cursor use kari student_data ma thi record fetch karva.
+------------------------------------------------------------
+DECLARE
+  CURSOR c1 IS SELECT s_nm, city FROM student_data;
+  v_name student_data.s_nm%TYPE;
+  v_city student_data.city%TYPE;
+BEGIN
+  OPEN c1;
+  LOOP
+    FETCH c1 INTO v_name, v_city;
+    EXIT WHEN c1%NOTFOUND;
+    DBMS_OUTPUT.PUT_LINE('Student: ' || v_name || ' - City: ' || v_city);
+  END LOOP;
+  CLOSE c1;
+END;
+/
+
+
+------------------------------------------------------------
+-- 🔹 PROGRAM 20: PL/SQL - PROCEDURE Example
+-- Description: Simple procedure to display message.
+------------------------------------------------------------
+CREATE OR REPLACE PROCEDURE greet_user IS
+BEGIN
+  DBMS_OUTPUT.PUT_LINE('Hi Dishant! Procedure call successful!');
+END;
+/
+
+EXEC greet_user;
+
+
+------------------------------------------------------------
+-- 🔹 PROGRAM 21: PL/SQL - FUNCTION Example
+-- Description: Function to calculate square of number.
+------------------------------------------------------------
+CREATE OR REPLACE FUNCTION square_num(n NUMBER)
+RETURN NUMBER IS
+BEGIN
+  RETURN n * n;
+END;
+/
+
+BEGIN
+  DBMS_OUTPUT.PUT_LINE('Square of 5: ' || square_num(5));
+END;
+/
+
+
+------------------------------------------------------------
+-- 🔹 PROGRAM 22: PL/SQL - EXCEPTION HANDLING
+-- Description: Division by zero error handle karva mate.
+------------------------------------------------------------
+DECLARE
+  a NUMBER := 10;
+  b NUMBER := 0;
+  c NUMBER;
+BEGIN
+  c := a / b;
+  DBMS_OUTPUT.PUT_LINE('Result: ' || c);
+EXCEPTION
+  WHEN ZERO_DIVIDE THEN
+    DBMS_OUTPUT.PUT_LINE('Error: Division by zero not allowed!');
+END;
+/
+
+
+------------------------------------------------------------
+-- 🔹 PROGRAM 23: PL/SQL - RECORD Example
+-- Description: Record type create kari student info display karva.
+------------------------------------------------------------
+DECLARE
+  TYPE student_rec IS RECORD(
+    id NUMBER,
+    name VARCHAR2(50),
+    city VARCHAR2(50)
+  );
+  s student_rec;
+BEGIN
+  s.id := 1;
+  s.name := 'Dishant';
+  s.city := 'Surat';
+  DBMS_OUTPUT.PUT_LINE('ID: ' || s.id || ' | Name: ' || s.name || ' | City: ' || s.city);
+END;
+/
+
